@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Cart Page</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: #f6f7f8;
+        padding: 10px;
+        color: #333;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: #fff;
+        border-radius: 10px;
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-align: left;
+        color: #2a2a2a;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #e0e0e0;
+        margin-bottom: 12px;
+        padding: 12px 15px;
+        border-radius: 8px;
+        background: #fff;
+        transition: 0.2s ease;
+      }
+
+      .cart-item:hover {
+        box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .item-left {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .item-name {
+        font-size: 16px;
+        font-weight: 500;
+        color: #1f1f1f;
+      }
+
+      .item-details {
+        font-size: 14px;
+        color: #6e6e6e;
+        margin-top: 4px;
+      }
+
+      .item-total {
+        font-size: 16px;
+        font-weight: 600;
+        color: #000;
+      }
+
+      .total-summary {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-top: 2px solid #ddd;
+        font-size: 18px;
+        font-weight: 700;
+        color: #000;
+      }
+
+      .checkout-btn {
+        width: 100%;
+        background: #ff3f6c;
+        color: #fff;
+        padding: 12px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+
+      .checkout-btn:hover {
+        background: #e0335f;
+      }
+
+      .empty {
+        padding: 40px 0;
+        text-align: center;
+        font-size: 18px;
+        color: #888;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🛒 Cart</h1>
+      <div id="cart-container"></div>
+    </div>
+
+    <script>
+      const carts = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartContainer = document.getElementById("cart-container");
+      let grandTotal = 0;
+
+      if (carts.length === 0) {
+        cartContainer.innerHTML = `<div class="empty">Your cart is empty</div>`;
+      } else {
+        carts.forEach((p) => {
+          const itemTotal = p.price * p.quantity;
+          grandTotal += itemTotal;
+
+          const itemDiv = document.createElement("div");
+          itemDiv.className = "cart-item";
+
+          itemDiv.innerHTML = `
+            <div class="item-left">
+              <div class="item-name">${p.name}</div>
+              <div class="item-details">₹${p.price} × ${p.quantity}</div>
+            </div>
+            <div class="item-total">₹${itemTotal}</div>
+          `;
+
+          cartContainer.appendChild(itemDiv);
+        });
+
+        const totalDiv = document.createElement("div");
+        totalDiv.className = "total-summary";
+        totalDiv.innerHTML = `
+          <div>Total Payable</div>
+          <div>₹${grandTotal}</div>
+        `;
+
+        cartContainer.appendChild(totalDiv);
+
+        const checkout = document.createElement("button");
+        checkout.className = "checkout-btn";
+        checkout.innerText = "Proceed to Checkout";
+        cartContainer.appendChild(checkout);
+      }
+    </script>
+  </body>
+</html>
